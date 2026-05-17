@@ -1,0 +1,1315 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b622034a-c429-4a77-974b-acf21cdeff0d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import os\n",
+    "\n",
+    "# Main project folder path\n",
+    "project_dir = \"D:/FacialEmotionRecognition\"\n",
+    "\n",
+    "# Subfolders list\n",
+    "folders = [\n",
+    "    \"data/cohn_kade_dataset/anger\",\n",
+    "    \"data/cohn_kade_dataset/contempt\",\n",
+    "    \"data/cohn_kade_dataset/disgust\",\n",
+    "    \"data/cohn_kade_dataset/fear\",\n",
+    "    \"data/cohn_kade_dataset/happy\",\n",
+    "    \"data/cohn_kade_dataset/sadness\",\n",
+    "    \"data/cohn_kade_dataset/surprise\",\n",
+    "    \"models\",\n",
+    "    \"notebooks\",\n",
+    "    \"results\"\n",
+    "]\n",
+    "\n",
+    "# Create folders\n",
+    "for folder in folders:\n",
+    "    os.makedirs(os.path.join(project_dir, folder), exist_ok=True)\n",
+    "\n",
+    "print(\"Folders created successfully!\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "ae84ecd0-0e09-440a-a0ec-6e887e39c69f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from torchvision import datasets, transforms\n",
+    "\n",
+    "# Dataset path\n",
+    "data_dir = r\"D:/FacialEmotionRecognition/data/cohn_kade_dataset\"\n",
+    "\n",
+    "# Transformations (resize, normalize)\n",
+    "transform = transforms.Compose([\n",
+    "    transforms.Resize((224, 224)),\n",
+    "    transforms.ToTensor(),\n",
+    "    transforms.Normalize(mean=[0.485, 0.456, 0.406],\n",
+    "                         std=[0.229, 0.224, 0.225])\n",
+    "])\n",
+    "\n",
+    "# Load dataset\n",
+    "dataset = datasets.ImageFolder(root=data_dir, transform=transform)\n",
+    "\n",
+    "# Print class names\n",
+    "class_names = dataset.classes\n",
+    "print(\"Classes:\", class_names)\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "33feb6cd-326c-4455-86ac-67d8cf8857e8",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import torch\n",
+    "import torchvision\n",
+    "\n",
+    "print(\"PyTorch version:\", torch.__version__)\n",
+    "print(\"Torchvision version:\", torchvision.__version__)\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "19a16b4b-d00e-424f-82be-0951f95eed3e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "!pip install torch torchvision torchaudio\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "124c781c-1f9c-41eb-8840-811e5c16c4c4",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import torch\n",
+    "import torchvision\n",
+    "\n",
+    "print(\"PyTorch version:\", torch.__version__)\n",
+    "print(\"Torchvision version:\", torchvision.__version__)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f8cda44d-ed37-4b28-947f-c9054730098d",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "9759f0e9-e6ea-4e83-a78f-aedff9753811",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import torch\n",
+    "import torchvision\n",
+    "\n",
+    "print(\"PyTorch version:\", torch.__version__)\n",
+    "print(\"Torchvision version:\", torchvision.__version__)\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3331ce2a-971e-438b-b557-2d6261c7cbb0",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "7cc9e632-710a-46af-aaba-d52b870c5ed7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "!pip install torch torchvision torchaudio\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "41726499-0984-4cf5-9f59-e4be3d106eb5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "!pip install torch torchvision torchaudio"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "79cc98b7-e946-4ec4-bc05-d3e7b6ff9e02",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "9b4d702e-7fc3-4370-a6a0-49dfcab2ab9c",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Python 3.13.9\n"
+     ]
+    }
+   ],
+   "source": [
+    "!python --version\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "7d4337e8-4d6a-45ff-ac98-0e154298d9f1",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "43188803-298f-459f-a84b-5cd144e89a2d",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "d7e4a214-369e-45aa-9732-9be953e61d18",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "PyTorch version: 2.12.0+cpu\n",
+      "Torchvision version: 0.27.0+cpu\n"
+     ]
+    }
+   ],
+   "source": [
+    "import torch\n",
+    "import torchvision\n",
+    "\n",
+    "print(\"PyTorch version:\", torch.__version__)\n",
+    "print(\"Torchvision version:\", torchvision.__version__)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "bcd27a43-8eda-4668-8f6f-e6e0ec2c6d1b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "PyTorch version: 2.12.0+cpu\n",
+      "Torchvision version: 0.27.0+cpu\n"
+     ]
+    }
+   ],
+   "source": [
+    "import torch\n",
+    "import torchvision\n",
+    "\n",
+    "print(\"PyTorch version:\", torch.__version__)\n",
+    "print(\"Torchvision version:\", torchvision.__version__)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "daea31f6-7229-496a-b5ff-3f2d0d22fb78",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "anger -> 0\n",
+      "contempt -> 0\n",
+      "disgust -> 0\n",
+      "fear -> 0\n",
+      "happy -> 0\n",
+      "sadness -> 0\n",
+      "surprise -> 0\n"
+     ]
+    }
+   ],
+   "source": [
+    "import os\n",
+    "\n",
+    "data_dir = r\"D:/FacialEmotionRecognition/data/cohn_kade_dataset\"\n",
+    "for cls in os.listdir(data_dir):\n",
+    "    print(cls, \"->\", len(os.listdir(os.path.join(data_dir, cls))))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "9151c7ea-9048-43ad-8382-f42b508ad034",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "C:\\Users\\User\\pytorch_env312\\Lib\\site-packages\\tqdm\\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html\n",
+      "  from .autonotebook import tqdm as notebook_tqdm\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Downloading to C:\\Users\\User\\.cache\\kagglehub\\datasets\\tapakah68\\facial-emotion-recognition\\2.archive...\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "100%|██████████| 433M/433M [06:39<00:00, 1.14MB/s] "
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Extracting files...\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Path to dataset files: C:\\Users\\User\\.cache\\kagglehub\\datasets\\tapakah68\\facial-emotion-recognition\\versions\\2\n"
+     ]
+    }
+   ],
+   "source": [
+    "import kagglehub\n",
+    "\n",
+    "# Download latest version\n",
+    "path = kagglehub.dataset_download(\"tapakah68/facial-emotion-recognition\")\n",
+    "\n",
+    "print(\"Path to dataset files:\", path)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "c23c3edf-e0a3-4418-938c-dfa223a8610c",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Classes: ['images']\n",
+      "Train samples: 121\n",
+      "Test samples: 31\n"
+     ]
+    }
+   ],
+   "source": [
+    "from torchvision import datasets, transforms\n",
+    "from torch.utils.data import DataLoader, random_split\n",
+    "import os\n",
+    "\n",
+    "# KaggleHub से मिला path\n",
+    "data_dir = r\"C:/Users/User/.cache/kagglehub/datasets/tapakah68/facial-emotion-recognition/versions/2\"\n",
+    "\n",
+    "# Transformations\n",
+    "transform = transforms.Compose([\n",
+    "    transforms.Resize((48, 48)),   # dataset images छोटे हैं\n",
+    "    transforms.ToTensor(),\n",
+    "    transforms.Normalize(mean=[0.5], std=[0.5])  # grayscale normalize\n",
+    "])\n",
+    "\n",
+    "# Dataset load\n",
+    "dataset = datasets.ImageFolder(root=data_dir, transform=transform)\n",
+    "\n",
+    "# Classes check\n",
+    "print(\"Classes:\", dataset.classes)\n",
+    "\n",
+    "# Train/Test split\n",
+    "train_size = int(0.8 * len(dataset))\n",
+    "test_size = len(dataset) - train_size\n",
+    "train_dataset, test_dataset = random_split(dataset, [train_size, test_size])\n",
+    "\n",
+    "# DataLoaders\n",
+    "train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)\n",
+    "test_loader = DataLoader(test_dataset, batch_size=64, shuffle=False)\n",
+    "\n",
+    "print(\"Train samples:\", len(train_dataset))\n",
+    "print(\"Test samples:\", len(test_dataset))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "6028f7bc-8669-4195-a868-dea44b707c5f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "d87b4565-9c87-4499-9598-d2c13c244139",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "['emotions.csv', 'images']\n"
+     ]
+    }
+   ],
+   "source": [
+    "import os\n",
+    "\n",
+    "data_dir = r\"C:/Users/User/.cache/kagglehub/datasets/tapakah68/facial-emotion-recognition/versions/2\"\n",
+    "print(os.listdir(data_dir))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "801d4610-80bd-48c9-8db3-983303485c1b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Index(['set_id', 'gender', 'age', 'country'], dtype='str')\n",
+      "   set_id  gender  age country\n",
+      "0       0  FEMALE   36      RU\n",
+      "1       1  FEMALE   37      RU\n",
+      "2       2  FEMALE   36      RU\n",
+      "3       3    MALE   29      RU\n",
+      "4       4  FEMALE   43      RU\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "labels_file = r\"C:/Users/User/.cache/kagglehub/datasets/tapakah68/facial-emotion-recognition/versions/2/emotions.csv\"\n",
+    "df = pd.read_csv(labels_file)\n",
+    "\n",
+    "print(df.columns)   # सारे column names दिखाएगा\n",
+    "print(df.head())    # पहली 5 rows दिखाएगा\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "e33cc9e1-aef5-4676-b28f-fc4fec7c596b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "C:\\Users\\User\\pytorch_env312\\Lib\\site-packages\\tqdm\\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html\n",
+      "  from .autonotebook import tqdm as notebook_tqdm\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Downloading to C:\\Users\\User\\.cache\\kagglehub\\datasets\\msambare\\fer2013\\1.archive...\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "100%|██████████| 60.3M/60.3M [00:30<00:00, 2.05MB/s]"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Extracting files...\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Path to dataset files: C:\\Users\\User\\.cache\\kagglehub\\datasets\\msambare\\fer2013\\versions\\1\n"
+     ]
+    }
+   ],
+   "source": [
+    "import kagglehub\n",
+    "\n",
+    "# Download latest version\n",
+    "path = kagglehub.dataset_download(\"msambare/fer2013\")\n",
+    "\n",
+    "print(\"Path to dataset files:\", path)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "581c767b-2063-4e2c-a66e-8bd6f9225afc",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "C:\\Users\\User\\.cache\\kagglehub\\datasets\\msambare\\fer2013\\versions\\1\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(path)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "b0688f8c-480a-451a-8c8a-9b92d988eec2",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "['test', 'train']\n"
+     ]
+    }
+   ],
+   "source": [
+    "import os\n",
+    "print(os.listdir(r\"C:/Users/User/.cache/kagglehub/datasets/msambare/fer2013/versions/1\"))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "7a5ba0ff-ee50-4e48-b3d1-01e5e0beb2eb",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Classes: ['angry', 'disgust', 'fear', 'happy', 'neutral', 'sad', 'surprise']\n",
+      "Train samples: 28709\n",
+      "Test samples: 7178\n"
+     ]
+    }
+   ],
+   "source": [
+    "from torchvision import datasets, transforms\n",
+    "from torch.utils.data import DataLoader\n",
+    "import os\n",
+    "\n",
+    "data_dir = r\"C:/Users/User/.cache/kagglehub/datasets/msambare/fer2013/versions/1\"\n",
+    "\n",
+    "transform = transforms.Compose([\n",
+    "    transforms.Grayscale(),              # FER2013 images grayscale हैं\n",
+    "    transforms.Resize((48, 48)),         # standard size\n",
+    "    transforms.ToTensor(),\n",
+    "    transforms.Normalize(mean=[0.5], std=[0.5])\n",
+    "])\n",
+    "\n",
+    "train_dataset = datasets.ImageFolder(root=os.path.join(data_dir, \"train\"), transform=transform)\n",
+    "test_dataset = datasets.ImageFolder(root=os.path.join(data_dir, \"test\"), transform=transform)\n",
+    "\n",
+    "train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)\n",
+    "test_loader = DataLoader(test_dataset, batch_size=64, shuffle=False)\n",
+    "\n",
+    "print(\"Classes:\", train_dataset.classes)\n",
+    "print(\"Train samples:\", len(train_dataset))\n",
+    "print(\"Test samples:\", len(test_dataset))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "2ffa7b02-7536-4467-8559-29f836dfc7f6",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import torch.nn as nn\n",
+    "\n",
+    "class EmotionCNN(nn.Module):\n",
+    "    def __init__(self, num_classes=7):  # FER2013 में 7 emotions हैं\n",
+    "        super(EmotionCNN, self).__init__()\n",
+    "        self.conv1 = nn.Conv2d(1, 32, kernel_size=3, padding=1)\n",
+    "        self.conv2 = nn.Conv2d(32, 64, kernel_size=3, padding=1)\n",
+    "        self.pool = nn.MaxPool2d(2, 2)\n",
+    "        self.fc1 = nn.Linear(64*12*12, 128)\n",
+    "        self.fc2 = nn.Linear(128, num_classes)\n",
+    "        self.relu = nn.ReLU()\n",
+    "        self.dropout = nn.Dropout(0.5)\n",
+    "\n",
+    "    def forward(self, x):\n",
+    "        x = self.pool(self.relu(self.conv1(x)))\n",
+    "        x = self.pool(self.relu(self.conv2(x)))\n",
+    "        x = x.view(x.size(0), -1)\n",
+    "        x = self.relu(self.fc1(x))\n",
+    "        x = self.dropout(x)\n",
+    "        x = self.fc2(x)\n",
+    "        return x\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "02c57dc7-5d43-4483-b1c0-ae8ea6068882",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Epoch 1, Loss: 1.6570205375187115\n",
+      "Epoch 2, Loss: 1.465535324506611\n",
+      "Epoch 3, Loss: 1.366844467702581\n"
+     ]
+    }
+   ],
+   "source": [
+    "import torch\n",
+    "\n",
+    "device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n",
+    "model = EmotionCNN(num_classes=len(train_dataset.classes)).to(device)\n",
+    "\n",
+    "criterion = nn.CrossEntropyLoss()\n",
+    "optimizer = torch.optim.Adam(model.parameters(), lr=0.001)\n",
+    "\n",
+    "for epoch in range(10):  # epochs बढ़ा सकते हो\n",
+    "    model.train()\n",
+    "    running_loss = 0.0\n",
+    "    for images, labels in train_loader:\n",
+    "        images, labels = images.to(device), labels.to(device)\n",
+    "\n",
+    "        optimizer.zero_grad()\n",
+    "        outputs = model(images)\n",
+    "        loss = criterion(outputs, labels)\n",
+    "        loss.backward()\n",
+    "        optimizer.step()\n",
+    "\n",
+    "        running_loss += loss.item()\n",
+    "\n",
+    "    print(f\"Epoch {epoch+1}, Loss: {running_loss/len(train_loader)}\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a69a6723-5f20-4313-a527-260fa22f0822",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "model.eval()\n",
+    "correct = 0\n",
+    "total = 0\n",
+    "with torch.no_grad():\n",
+    "    for images, labels in test_loader:\n",
+    "        images, labels = images.to(device), labels.to(device)\n",
+    "        outputs = model(images)\n",
+    "        _, predicted = torch.max(outputs.data, 1)\n",
+    "        total += labels.size(0)\n",
+    "        correct += (predicted == labels).sum().item()\n",
+    "\n",
+    "print(f\"Accuracy: {100 * correct / total:.2f}%\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d455e6cb-c96b-45f7-8419-208e1e279269",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import torch\n",
+    "\n",
+    "device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n",
+    "model = EmotionCNN(num_classes=len(train_dataset.classes)).to(device)\n",
+    "\n",
+    "criterion = nn.CrossEntropyLoss()\n",
+    "optimizer = torch.optim.Adam(model.parameters(), lr=0.001)\n",
+    "\n",
+    "# Training loop\n",
+    "for epoch in range(5):  # शुरुआत में 5 epochs रखो, बाद में बढ़ा सकते हो\n",
+    "    model.train()\n",
+    "    running_loss = 0.0\n",
+    "    for images, labels in train_loader:\n",
+    "        images, labels = images.to(device), labels.to(device)\n",
+    "\n",
+    "        optimizer.zero_grad()\n",
+    "        outputs = model(images)\n",
+    "        loss = criterion(outputs, labels)\n",
+    "        loss.backward()\n",
+    "        optimizer.step()\n",
+    "\n",
+    "        running_loss += loss.item()\n",
+    "\n",
+    "    print(f\"Epoch {epoch+1}, Loss: {running_loss/len(train_loader):.4f}\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3e77d8ac-7a33-41ae-908f-c992779b1ba5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n",
+    "model = EmotionCNN(num_classes=7).to(device)\n",
+    "print(model)   # अब तुम्हें model का architecture print होकर दिखेगा\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "dfc7aa11-771c-41b8-89d9-5752d33bf08b",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "criterion = nn.CrossEntropyLoss()\n",
+    "optimizer = torch.optim.Adam(model.parameters(), lr=0.001)\n",
+    "\n",
+    "for epoch in range(2):  # शुरुआत में 2 epochs रखो\n",
+    "    model.train()\n",
+    "    running_loss = 0.0\n",
+    "    for images, labels in train_loader:\n",
+    "        images, labels = images.to(device), labels.to(device)\n",
+    "\n",
+    "        optimizer.zero_grad()\n",
+    "        outputs = model(images)\n",
+    "        loss = criterion(outputs, labels)\n",
+    "        loss.backward()\n",
+    "        optimizer.step()\n",
+    "\n",
+    "        running_loss += loss.item()\n",
+    "\n",
+    "    print(f\"Epoch {epoch+1}, Loss: {running_loss/len(train_loader):.4f}\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "93f85cae-79d5-4821-88af-5ac7320b7179",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "model.eval()\n",
+    "correct = 0\n",
+    "total = 0\n",
+    "with torch.no_grad():\n",
+    "    for images, labels in test_loader:\n",
+    "        images, labels = images.to(device), labels.to(device)\n",
+    "        outputs = model(images)\n",
+    "        _, predicted = torch.max(outputs.data, 1)\n",
+    "        total += labels.size(0)\n",
+    "        correct += (predicted == labels).sum().item()\n",
+    "\n",
+    "print(f\"Accuracy: {100 * correct / total:.2f}%\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a67b890d-81ac-4ea3-a0aa-6f91f93689e2",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import torch\n",
+    "\n",
+    "# Device select करो (GPU हो तो GPU, वरना CPU)\n",
+    "device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n",
+    "model = EmotionCNN(num_classes=len(train_dataset.classes)).to(device)\n",
+    "\n",
+    "# Loss function और optimizer\n",
+    "criterion = nn.CrossEntropyLoss()\n",
+    "optimizer = torch.optim.Adam(model.parameters(), lr=0.001)\n",
+    "\n",
+    "# Training loop\n",
+    "for epoch in range(5):  # शुरुआत में 5 epochs रखो\n",
+    "    model.train()\n",
+    "    running_loss = 0.0\n",
+    "    for images, labels in train_loader:\n",
+    "        images, labels = images.to(device), labels.to(device)\n",
+    "\n",
+    "        optimizer.zero_grad()          # gradients reset\n",
+    "        outputs = model(images)        # forward pass\n",
+    "        loss = criterion(outputs, labels)  # loss calculate\n",
+    "        loss.backward()                # backward pass\n",
+    "        optimizer.step()               # update weights\n",
+    "\n",
+    "        running_loss += loss.item()\n",
+    "\n",
+    "    print(f\"Epoch {epoch+1}, Loss: {running_loss/len(train_loader):.4f}\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "5df7a57b-5412-417b-b392-f4b893566023",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Training loop (छोटा demo)\n",
+    "for epoch in range(2):  # सिर्फ 2 epochs\n",
+    "    model.train()\n",
+    "    running_loss = 0.0\n",
+    "    for i, (images, labels) in enumerate(train_loader):\n",
+    "        images, labels = images.to(device), labels.to(device)\n",
+    "\n",
+    "        optimizer.zero_grad()\n",
+    "        outputs = model(images)\n",
+    "        loss = criterion(outputs, labels)\n",
+    "        loss.backward()\n",
+    "        optimizer.step()\n",
+    "\n",
+    "        running_loss += loss.item()\n",
+    "\n",
+    "        # हर 100 batches पर loss print करो\n",
+    "        if (i+1) % 100 == 0:\n",
+    "            print(f\"Epoch {epoch+1}, Batch {i+1}, Loss: {loss.item():.4f}\")\n",
+    "\n",
+    "    print(f\"Epoch {epoch+1}, Avg Loss: {running_loss/len(train_loader):.4f}\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "df0306cd-dba2-4199-957c-983a33b335ed",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "de6d22dd-7e04-4784-8003-2e016c756857",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import torch.nn as nn\n",
+    "\n",
+    "class EmotionCNN(nn.Module):\n",
+    "    def __init__(self, num_classes=7):  # FER2013 में 7 emotions हैं\n",
+    "        super(EmotionCNN, self).__init__()\n",
+    "        self.conv1 = nn.Conv2d(1, 32, kernel_size=3, padding=1)   # पहला conv layer\n",
+    "        self.conv2 = nn.Conv2d(32, 64, kernel_size=3, padding=1)  # दूसरा conv layer\n",
+    "        self.pool = nn.MaxPool2d(2, 2)                            # pooling\n",
+    "        self.fc1 = nn.Linear(64*12*12, 128)                       # fully connected layer\n",
+    "        self.fc2 = nn.Linear(128, num_classes)                    # output layer\n",
+    "        self.relu = nn.ReLU()\n",
+    "        self.dropout = nn.Dropout(0.5)\n",
+    "\n",
+    "    def forward(self, x):\n",
+    "        x = self.pool(self.relu(self.conv1(x)))\n",
+    "        x = self.pool(self.relu(self.conv2(x)))\n",
+    "        x = x.view(x.size(0), -1)   # flatten\n",
+    "        x = self.relu(self.fc1(x))\n",
+    "        x = self.dropout(x)\n",
+    "        x = self.fc2(x)\n",
+    "        return x\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "956bf6de-2fee-479f-87f9-355d94492f29",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "EmotionCNN(\n",
+      "  (conv1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n",
+      "  (conv2): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n",
+      "  (pool): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)\n",
+      "  (fc1): Linear(in_features=9216, out_features=128, bias=True)\n",
+      "  (fc2): Linear(in_features=128, out_features=7, bias=True)\n",
+      "  (relu): ReLU()\n",
+      "  (dropout): Dropout(p=0.5, inplace=False)\n",
+      ")\n"
+     ]
+    }
+   ],
+   "source": [
+    "import torch\n",
+    "\n",
+    "device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n",
+    "model = EmotionCNN(num_classes=7).to(device)\n",
+    "\n",
+    "print(model)   # इससे तुम्हें पूरा architecture print होकर दिखेगा\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "7059c168-a4e2-4fee-913f-2b44166767f6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Classes: ['angry', 'disgust', 'fear', 'happy', 'neutral', 'sad', 'surprise']\n",
+      "Train samples: 28709\n",
+      "Test samples: 7178\n"
+     ]
+    }
+   ],
+   "source": [
+    "from torchvision import datasets, transforms\n",
+    "from torch.utils.data import DataLoader\n",
+    "import os\n",
+    "\n",
+    "data_dir = r\"C:/Users/User/.cache/kagglehub/datasets/msambare/fer2013/versions/1\"\n",
+    "\n",
+    "transform = transforms.Compose([\n",
+    "    transforms.Grayscale(),              \n",
+    "    transforms.Resize((48, 48)),         \n",
+    "    transforms.ToTensor(),\n",
+    "    transforms.Normalize(mean=[0.5], std=[0.5])\n",
+    "])\n",
+    "\n",
+    "train_dataset = datasets.ImageFolder(root=os.path.join(data_dir, \"train\"), transform=transform)\n",
+    "test_dataset = datasets.ImageFolder(root=os.path.join(data_dir, \"test\"), transform=transform)\n",
+    "\n",
+    "train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)\n",
+    "test_loader = DataLoader(test_dataset, batch_size=64, shuffle=False)\n",
+    "\n",
+    "print(\"Classes:\", train_dataset.classes)\n",
+    "print(\"Train samples:\", len(train_dataset))\n",
+    "print(\"Test samples:\", len(test_dataset))\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "bb5b734c-5813-454d-bef3-8028569b959f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Step 2: Loss function और optimizer set करो\n",
+    "criterion = nn.CrossEntropyLoss()\n",
+    "optimizer = torch.optim.Adam(model.parameters(), lr=0.001)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "acf0c24f-ab9e-48e5-8dd3-aed14402493b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Epoch 1, Batch 200, Loss: 1.5679\n",
+      "Epoch 1, Batch 400, Loss: 1.5512\n",
+      "Epoch 1, Avg Loss: 1.6370\n",
+      "Epoch 2, Batch 200, Loss: 1.4001\n",
+      "Epoch 2, Batch 400, Loss: 1.3024\n",
+      "Epoch 2, Avg Loss: 1.4363\n"
+     ]
+    }
+   ],
+   "source": [
+    "import torch\n",
+    "import torch.nn as nn\n",
+    "\n",
+    "# Device select करो (GPU हो तो GPU, वरना CPU)\n",
+    "device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n",
+    "\n",
+    "# Model instantiate करो\n",
+    "model = EmotionCNN(num_classes=len(train_dataset.classes)).to(device)\n",
+    "\n",
+    "# Loss function और optimizer\n",
+    "criterion = nn.CrossEntropyLoss()\n",
+    "optimizer = torch.optim.Adam(model.parameters(), lr=0.001)\n",
+    "\n",
+    "# Training loop\n",
+    "for epoch in range(2):  # शुरुआत में 2 epochs रखो ताकि जल्दी output दिखे\n",
+    "    model.train()\n",
+    "    running_loss = 0.0\n",
+    "    for i, (images, labels) in enumerate(train_loader):\n",
+    "        images, labels = images.to(device), labels.to(device)\n",
+    "\n",
+    "        optimizer.zero_grad()          # gradients reset\n",
+    "        outputs = model(images)        # forward pass\n",
+    "        loss = criterion(outputs, labels)  # loss calculate\n",
+    "        loss.backward()                # backward pass\n",
+    "        optimizer.step()               # update weights\n",
+    "\n",
+    "        running_loss += loss.item()\n",
+    "\n",
+    "        # हर 200 batches पर loss print करो\n",
+    "        if (i+1) % 200 == 0:\n",
+    "            print(f\"Epoch {epoch+1}, Batch {i+1}, Loss: {loss.item():.4f}\")\n",
+    "\n",
+    "    print(f\"Epoch {epoch+1}, Avg Loss: {running_loss/len(train_loader):.4f}\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "becf264d-d773-4669-aa23-fddd744be414",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Accuracy: 47.87%\n"
+     ]
+    }
+   ],
+   "source": [
+    "\n",
+    "# Evaluation (Accuracy निकालना)\n",
+    "model.eval()\n",
+    "correct = 0\n",
+    "total = 0\n",
+    "\n",
+    "with torch.no_grad():\n",
+    "    for images, labels in test_loader:\n",
+    "        images, labels = images.to(device), labels.to(device)\n",
+    "        outputs = model(images)\n",
+    "        _, predicted = torch.max(outputs.data, 1)\n",
+    "        total += labels.size(0)\n",
+    "        correct += (predicted == labels).sum().item()\n",
+    "\n",
+    "print(f\"Accuracy: {100 * correct / total:.2f}%\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "da72e1be-397d-4a47-90b3-d5852bb10259",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "transform = transforms.Compose([\n",
+    "    transforms.Grayscale(),\n",
+    "    transforms.Resize((48, 48)),\n",
+    "    transforms.RandomHorizontalFlip(),   # image flip\n",
+    "    transforms.RandomRotation(10),       # हल्का rotation\n",
+    "    transforms.ToTensor(),\n",
+    "    transforms.Normalize(mean=[0.5], std=[0.5])\n",
+    "])\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "e26e3d98-138c-4c2a-8099-7fc6d54957b8",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Classes: ['angry', 'disgust', 'fear', 'happy', 'neutral', 'sad', 'surprise']\n",
+      "Train samples: 28709\n",
+      "Test samples: 7178\n",
+      "Epoch 1, Batch 200, Loss: 1.7840\n",
+      "Epoch 1, Batch 400, Loss: 1.5989\n",
+      "Epoch 1, Avg Loss: 1.6691\n",
+      "Epoch 2, Batch 200, Loss: 1.4116\n",
+      "Epoch 2, Batch 400, Loss: 1.5940\n",
+      "Epoch 2, Avg Loss: 1.4815\n",
+      "Accuracy: 46.91%\n"
+     ]
+    }
+   ],
+   "source": [
+    "import torch\n",
+    "import torch.nn as nn\n",
+    "import torch.optim as optim\n",
+    "from torchvision import datasets, transforms\n",
+    "from torch.utils.data import DataLoader\n",
+    "import os\n",
+    "\n",
+    "# 1. Dataset Load\n",
+    "data_dir = r\"C:/Users/User/.cache/kagglehub/datasets/msambare/fer2013/versions/1\"\n",
+    "\n",
+    "transform = transforms.Compose([\n",
+    "    transforms.Grayscale(),\n",
+    "    transforms.Resize((48, 48)),\n",
+    "    transforms.ToTensor(),\n",
+    "    transforms.Normalize(mean=[0.5], std=[0.5])\n",
+    "])\n",
+    "\n",
+    "train_dataset = datasets.ImageFolder(root=os.path.join(data_dir, \"train\"), transform=transform)\n",
+    "test_dataset = datasets.ImageFolder(root=os.path.join(data_dir, \"test\"), transform=transform)\n",
+    "\n",
+    "train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)\n",
+    "test_loader = DataLoader(test_dataset, batch_size=64, shuffle=False)\n",
+    "\n",
+    "print(\"Classes:\", train_dataset.classes)\n",
+    "print(\"Train samples:\", len(train_dataset))\n",
+    "print(\"Test samples:\", len(test_dataset))\n",
+    "\n",
+    "# 2. Model Define\n",
+    "class EmotionCNN(nn.Module):\n",
+    "    def __init__(self, num_classes=7):\n",
+    "        super(EmotionCNN, self).__init__()\n",
+    "        self.conv1 = nn.Conv2d(1, 32, kernel_size=3, padding=1)\n",
+    "        self.conv2 = nn.Conv2d(32, 64, kernel_size=3, padding=1)\n",
+    "        self.pool = nn.MaxPool2d(2, 2)\n",
+    "        self.fc1 = nn.Linear(64*12*12, 128)\n",
+    "        self.fc2 = nn.Linear(128, num_classes)\n",
+    "        self.relu = nn.ReLU()\n",
+    "        self.dropout = nn.Dropout(0.5)\n",
+    "\n",
+    "    def forward(self, x):\n",
+    "        x = self.pool(self.relu(self.conv1(x)))\n",
+    "        x = self.pool(self.relu(self.conv2(x)))\n",
+    "        x = x.view(x.size(0), -1)\n",
+    "        x = self.relu(self.fc1(x))\n",
+    "        x = self.dropout(x)\n",
+    "        x = self.fc2(x)\n",
+    "        return x\n",
+    "\n",
+    "# 3. Model Instantiate\n",
+    "device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n",
+    "model = EmotionCNN(num_classes=len(train_dataset.classes)).to(device)\n",
+    "\n",
+    "# 4. Loss Function और Optimizer\n",
+    "criterion = nn.CrossEntropyLoss()\n",
+    "optimizer = optim.Adam(model.parameters(), lr=0.001)\n",
+    "\n",
+    "# 5. Training Loop\n",
+    "for epoch in range(2):  # शुरुआत में 2 epochs रखो\n",
+    "    model.train()\n",
+    "    running_loss = 0.0\n",
+    "    for i, (images, labels) in enumerate(train_loader):\n",
+    "        images, labels = images.to(device), labels.to(device)\n",
+    "\n",
+    "        optimizer.zero_grad()\n",
+    "        outputs = model(images)\n",
+    "        loss = criterion(outputs, labels)\n",
+    "        loss.backward()\n",
+    "        optimizer.step()\n",
+    "\n",
+    "        running_loss += loss.item()\n",
+    "\n",
+    "        if (i+1) % 200 == 0:\n",
+    "            print(f\"Epoch {epoch+1}, Batch {i+1}, Loss: {loss.item():.4f}\")\n",
+    "\n",
+    "    print(f\"Epoch {epoch+1}, Avg Loss: {running_loss/len(train_loader):.4f}\")\n",
+    "\n",
+    "# 6. Evaluation (Accuracy)\n",
+    "model.eval()\n",
+    "correct = 0\n",
+    "total = 0\n",
+    "with torch.no_grad():\n",
+    "    for images, labels in test_loader:\n",
+    "        images, labels = images.to(device), labels.to(device)\n",
+    "        outputs = model(images)\n",
+    "        _, predicted = torch.max(outputs.data, 1)\n",
+    "        total += labels.size(0)\n",
+    "        correct += (predicted == labels).sum().item()\n",
+    "\n",
+    "print(f\"Accuracy: {100 * correct / total:.2f}%\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "6e6bdf8f-f03d-44ff-9e5d-dc55f7d26c1c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "torch.save(model.state_dict(), \"emotion_cnn.pth\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "f1c8a143-755d-4806-aab3-fd11457c2203",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "EmotionCNN(\n",
+       "  (conv1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n",
+       "  (conv2): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))\n",
+       "  (pool): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)\n",
+       "  (fc1): Linear(in_features=9216, out_features=128, bias=True)\n",
+       "  (fc2): Linear(in_features=128, out_features=7, bias=True)\n",
+       "  (relu): ReLU()\n",
+       "  (dropout): Dropout(p=0.5, inplace=False)\n",
+       ")"
+      ]
+     },
+     "execution_count": 17,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "model.load_state_dict(torch.load(\"emotion_cnn.pth\"))\n",
+    "model.eval()\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "dfc8a065-62c0-4e3d-9cab-1d4b0df4c619",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Model saved successfully!\n",
+      "Model loaded and ready for prediction!\n"
+     ]
+    }
+   ],
+   "source": [
+    "torch.save(model.state_dict(), \"emotion_cnn.pth\")\n",
+    "print(\"Model saved successfully!\")\n",
+    "\n",
+    "model.load_state_dict(torch.load(\"emotion_cnn.pth\"))\n",
+    "model.eval()\n",
+    "print(\"Model loaded and ready for prediction!\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "b7d64f11-3e83-4d44-83e9-3e075abe5335",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from PIL import Image\n",
+    "\n",
+    "img_path = r\"C:\\Users\\User\\Downloads\\pexels-whoiswasiq-2641773 (2).jpg\"\n",
+    "img = Image.open(img_path)\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "513902ef-c000-468e-bfe0-775daa6f4656",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Predicted Emotion: sad\n"
+     ]
+    }
+   ],
+   "source": [
+    "# Transform apply करो\n",
+    "transform = transforms.Compose([\n",
+    "    transforms.Grayscale(),\n",
+    "    transforms.Resize((48, 48)),\n",
+    "    transforms.ToTensor(),\n",
+    "    transforms.Normalize(mean=[0.5], std=[0.5])\n",
+    "])\n",
+    "\n",
+    "img_tensor = transform(img).unsqueeze(0).to(device)\n",
+    "\n",
+    "# Prediction\n",
+    "model.eval()\n",
+    "with torch.no_grad():\n",
+    "    output = model(img_tensor)\n",
+    "    _, predicted = torch.max(output, 1)\n",
+    "\n",
+    "print(\"Predicted Emotion:\", train_dataset.classes[predicted.item()])\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d3a427d7-e507-46a8-8a52-5917dd0bcd37",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "pytorch_env312",
+   "language": "python",
+   "name": "pytorch_env312"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.10"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
